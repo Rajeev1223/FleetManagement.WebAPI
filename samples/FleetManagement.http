@@ -1,0 +1,87 @@
+# Copy to FleetManagement.local.http (gitignored) before editing. Never commit credentials/tokens.
+@baseUrl = https://localhost:7248
+@email = demo@example.invalid
+@password = REPLACE_LOCALLY
+@token = REPLACE_WITH_LOGIN_ACCESS_TOKEN
+@vehicleId = 1
+@driverId = 1
+
+### Liveness
+GET {{baseUrl}}/health
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### List vehicles
+GET {{baseUrl}}/api/vehicles?offset=0&pageSize=20
+Authorization: Bearer {{token}}
+
+### Create vehicle (Admin)
+POST {{baseUrl}}/api/vehicles
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "registrationNumber": "DEMO-VEH-002",
+  "makeModel": "Demo Truck",
+  "isActive": true
+}
+
+### Get vehicle
+GET {{baseUrl}}/api/vehicles/{{vehicleId}}
+Authorization: Bearer {{token}}
+
+### Update vehicle
+PUT {{baseUrl}}/api/vehicles/{{vehicleId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "registrationNumber": "DEMO-VEH-002",
+  "makeModel": "Demo Truck Updated",
+  "isActive": false
+}
+
+### Delete vehicle
+DELETE {{baseUrl}}/api/vehicles/{{vehicleId}}
+Authorization: Bearer {{token}}
+
+### List drivers
+GET {{baseUrl}}/api/drivers
+Authorization: Bearer {{token}}
+
+### Create driver
+POST {{baseUrl}}/api/drivers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "licenseNumber": "DEMO-LIC-002",
+  "fullName": "Example Driver",
+  "isActive": true
+}
+
+### Get driver
+GET {{baseUrl}}/api/drivers/{{driverId}}
+Authorization: Bearer {{token}}
+
+### Update driver
+PUT {{baseUrl}}/api/drivers/{{driverId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "licenseNumber": "DEMO-LIC-002",
+  "fullName": "Example Driver Updated",
+  "isActive": false
+}
+
+### Delete driver
+DELETE {{baseUrl}}/api/drivers/{{driverId}}
+Authorization: Bearer {{token}}

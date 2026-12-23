@@ -1,0 +1,24 @@
+name: Build and unit test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet restore FleetManagement.WebAPI.sln
+      - run: dotnet build FleetManagement.WebAPI.sln --configuration Release --no-restore
+      - run: dotnet test FleetManagement.WebAPI.sln --configuration Release --no-build --logger trx
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: '**/TestResults/*.trx'
+          if-no-files-found: ignore
